@@ -1,0 +1,16 @@
+require "test_helper"
+
+class ProductTest < ActiveSupport::TestCase
+  include ActionMailer::TestHelper
+
+  test "send email notifications when back in stock" do
+    product = products(:tshirt)
+
+    # set the product inventory to zero
+    product.update(inventory_count: 0)
+
+    assert_emails 2 do
+      product.update(inventory_count: 10)
+    end
+  end
+end

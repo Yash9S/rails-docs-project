@@ -1,0 +1,12 @@
+<h1> Products </h1>
+
+<%= link_to "New Product", new_product_path if authenticated? %>
+<%# the above line is similar to <a href="/products/new">New Product</a> %>
+
+<div id = @products>
+    <% @products.each do |product| %>
+        <h2>
+            <%= link_to product.name, product%>
+        </h2>
+       <% end %>
+</div>
